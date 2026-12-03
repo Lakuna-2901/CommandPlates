@@ -254,12 +254,31 @@ public class CommandPlatesConfig extends CommandPlatesBaseConfig {
 
     public boolean blockIsPressurePlate(Block block) {
       if (block == null) { return false; }
-      return block.getType() == Material.STONE_PLATE || block.getType() == Material.WOOD_PLATE;
+      // 1.13+ material names: STONE_PLATE -> STONE_PRESSURE_PLATE, WOOD_PLATE split per wood type
+      switch (block.getType()) {
+        case STONE_PRESSURE_PLATE:
+        case POLISHED_BLACKSTONE_PRESSURE_PLATE:
+        case OAK_PRESSURE_PLATE:
+        case SPRUCE_PRESSURE_PLATE:
+        case BIRCH_PRESSURE_PLATE:
+        case JUNGLE_PRESSURE_PLATE:
+        case ACACIA_PRESSURE_PLATE:
+        case DARK_OAK_PRESSURE_PLATE:
+        case MANGROVE_PRESSURE_PLATE:
+        case CHERRY_PRESSURE_PLATE:
+        case BAMBOO_PRESSURE_PLATE:
+        case CRIMSON_PRESSURE_PLATE:
+        case WARPED_PRESSURE_PLATE:
+          return true;
+        default:
+          return false;
+      }
     }
 
     public boolean blockIsWeightedPressurePlate(Block block) {
       if (block == null) { return false; }
-      return block.getType() == Material.GOLD_PLATE || block.getType() == Material.IRON_PLATE;
+      // 1.13+ material names: GOLD_PLATE -> LIGHT_WEIGHTED_PRESSURE_PLATE, IRON_PLATE -> HEAVY_WEIGHTED_PRESSURE_PLATE
+      return block.getType() == Material.LIGHT_WEIGHTED_PRESSURE_PLATE || block.getType() == Material.HEAVY_WEIGHTED_PRESSURE_PLATE;
     }
 
     public String getNameForPlateAtLocation(Location location) {

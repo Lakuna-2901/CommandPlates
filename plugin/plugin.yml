@@ -4,8 +4,8 @@ description: bind commands to pressure plates
 website: https://github.com/insanj/CommandPlates
 prefix: CommandPlates
 main: me.insanj.commandplates.CommandPlatesPlugin
-version: 1.0.0-pre1
-api-version: 1.12.2
+version: 1.0.0-lakuna.1
+api-version: '1.21'
 commands:
   pplates:
     description: Does nothing by itself

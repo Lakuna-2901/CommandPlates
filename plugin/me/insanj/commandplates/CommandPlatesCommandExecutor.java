@@ -91,7 +91,11 @@ public class CommandPlatesCommandExecutor implements CommandExecutor {
     List<String> availableCmds = Arrays.asList(config.COMMAND.ALL());
     String permissionCmd = String.format("%s.%s", config.PERMISSION.PREFIX(), cmdString);
 
-    if (availableCmds.contains(permissionCmd) == false) {
+    // Port fix: COMMAND.ALL() holds bare subcommand names ("create", ...), so the
+    // availability check must compare cmdString, not the "pplates.<cmd>" permission
+    // string. As written upstream, this check rejected every player (even OPs)
+    // and /pplates silently did nothing.
+    if (availableCmds.contains(cmdString) == false) {
       return false;
     }
 
